@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jump Rope Course Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🪢</span>
+            <span class="nav-title">JumpRope Pro</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="register">Register</a>
+            <a href="#" class="nav-link" data-page="admin">Admin</a>
+        </div>
+    </nav>
+
+    <!-- Registration Page -->
+    <section id="page-register" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Jump Rope <span class="highlight">Mastery</span> Course</h1>
+                <p class="hero-subtitle">Level up your skills with professional jump rope training. All ages & levels welcome.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>📋 Course Registration</h2>
+                    <p>Fill in your details to secure your spot</p>
+                </div>
+
+                <form id="registrationForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                            <span class="error-msg" id="error-firstName"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                            <span class="error-msg" id="error-lastName"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            <span class="error-msg" id="error-email"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="+972-50-000-0000" required>
+                            <span class="error-msg" id="error-phone"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                        <span class="error-msg" id="error-city"></span>
+                    </div>
+
+                    <!-- Payment Section -->
+                    <div class="payment-section">
+                        <h3>💳 Payment Method</h3>
+                        <p class="payment-note">Select your preferred payment method</p>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="credit-card" checked>
+                                <div class="payment-card">
+                                    <span class="payment-icon">💳</span>
+                                    <span class="payment-label">Credit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="paypal">
+                                <div class="payment-card">
+                                    <span class="payment-icon">🅿️</span>
+                                    <span class="payment-label">PayPal</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bank-transfer">
+                                <div class="payment-card">
+                                    <span class="payment-icon">🏦</span>
+                                    <span class="payment-label">Bank Transfer</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cash">
+                                <div class="payment-card">
+                                    <span class="payment-icon">💵</span>
+                                    <span class="payment-label">Cash</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <span class="btn-text">Register Now</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-icon">✅</div>
+                <h2>Registration Successful!</h2>
+                <p>Thank you for registering for the Jump Rope Mastery Course. We'll be in touch shortly with further details.</p>
+                <button class="btn-close-modal" onclick="closeModal()">Got it!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Page -->
+    <section id="page-admin" class="page">
+        <!-- Admin Login -->
+        <div id="adminLogin" class="container">
+            <div class="form-card admin-login-card">
+                <div class="form-header">
+                    <h2>🔒 Admin Access</h2>
+                    <p>Enter the admin password to view registrations</p>
+                </div>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password">
+                        <span class="error-msg" id="error-adminPassword"></span>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <span class="btn-text">Access Dashboard</span>
+                        <span class="btn-icon">🔓</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="container" style="display:none;">
+            <div class="dashboard-header">
+                <div>
+                    <h2>📊 Registrations Dashboard</h2>
+                    <p class="registrant-count">Total: <span id="totalCount">0</span> registrants</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn-export" onclick="exportCSV()">
+                        📥 Export CSV
+                    </button>
+                    <button class="btn-clear" onclick="clearAllData()">
+                        🗑️ Clear All
+                    </button>
+                    <button class="btn-logout" onclick="adminLogout()">
+                        🚪 Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-number" id="statTotal">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="statCredit">0</span>
+                    <span class="stat-label">Credit Card</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="statPaypal">0</span>
+                    <span class="stat-label">PayPal</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="statBank">0</span>
+                    <span class="stat-label">Bank Transfer</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="statCash">0</span>
+                    <span class="stat-label">Cash</span>
+                </div>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search by name, email, city..." oninput="filterTable()">
+            </div>
+
+            <!-- Registrants Table -->
+            <div class="table-wrapper">
+                <table id="registrantsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrantsBody">
+                    </tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    <span class="empty-icon">📭</span>
+                    <p>No registrations yet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 JumpRope Pro — All Rights Reserved</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
