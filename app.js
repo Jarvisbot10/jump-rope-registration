@@ -1,8 +1,9 @@
 /* ==========================================
-   JumpRope Pro — App Logic
+   JumpTLV — App Logic
    ==========================================
    localStorage persistence.
    Admin password: "jumprope2026"
+   Video carousel + all registration logic
    ========================================== */
 
 const ADMIN_PASSWORD = 'jumprope2026';
@@ -11,18 +12,17 @@ const STORAGE_KEY = 'jumpropePro_registrants';
 // ==========================================
 // Floating Particles (Hero)
 // ==========================================
-
 (function initParticles() {
     const container = document.getElementById('particles');
     if (!container) return;
-    const symbols = ['🪢', '⚡', '🏃', '💪', '🔥', '⭐'];
-    for (let i = 0; i < 12; i++) {
+    const symbols = ['🪢', '⚡', '🏃', '💪', '🔥', '⭐', '🤸', '🎯'];
+    for (let i = 0; i < 14; i++) {
         const el = document.createElement('div');
         el.textContent = symbols[i % symbols.length];
         el.style.cssText = `
             position:absolute;
-            font-size:${12 + Math.random() * 14}px;
-            opacity:${0.08 + Math.random() * 0.12};
+            font-size:${12 + Math.random() * 16}px;
+            opacity:${0.06 + Math.random() * 0.1};
             left:${Math.random() * 100}%;
             top:${Math.random() * 100}%;
             animation: float ${4 + Math.random() * 6}s ease-in-out infinite ${Math.random() * 4}s;
@@ -30,7 +30,6 @@ const STORAGE_KEY = 'jumpropePro_registrants';
         `;
         container.appendChild(el);
     }
-
     const style = document.createElement('style');
     style.textContent = `
         @keyframes float {
@@ -44,24 +43,49 @@ const STORAGE_KEY = 'jumpropePro_registrants';
 // ==========================================
 // Navigation
 // ==========================================
-
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', e => {
         e.preventDefault();
         const page = link.dataset.page;
-
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
         link.classList.add('active');
-
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById(`page-${page}`).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
+// ==========================================
+// Video Cards → Featured Player
+// ==========================================
+document.querySelectorAll('.video-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const videoId = card.dataset.videoId;
+        const title = card.dataset.title;
+        const desc = card.dataset.desc;
+        const tag = card.dataset.tag;
+
+        const iframe = document.getElementById('featuredVideo');
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+
+        document.getElementById('featuredTitle').textContent = title;
+        document.getElementById('featuredDesc').textContent = desc;
+
+        const tagEl = document.querySelector('.video-tag');
+        if (tagEl) tagEl.textContent = tag;
+
+        // Scroll to featured video
+        document.querySelector('.video-featured').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Highlight active card
+        document.querySelectorAll('.video-card').forEach(c => c.style.borderColor = '');
+        card.style.borderColor = 'rgba(255,107,53,0.6)';
     });
 });
 
 // ==========================================
 // Registration Form
 // ==========================================
-
 const form = document.getElementById('registrationForm');
 
 form.addEventListener('submit', e => {
@@ -95,7 +119,6 @@ function getValue(id) {
 // ==========================================
 // Validation
 // ==========================================
-
 function validateForm() {
     let valid = true;
     clearErrors();
@@ -106,45 +129,28 @@ function validateForm() {
     const phone = getValue('phone');
     const city = getValue('city');
 
-    if (!firstName) {
-        showError('firstName', 'First name is required');
-        valid = false;
-    }
-
-    if (!lastName) {
-        showError('lastName', 'Last name is required');
-        valid = false;
-    }
+    if (!firstName) { showError('firstName', 'First name is required'); valid = false; }
+    if (!lastName) { showError('lastName', 'Last name is required'); valid = false; }
 
     if (!email) {
-        showError('email', 'Email is required');
-        valid = false;
+        showError('email', 'Email is required'); valid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('email', 'Please enter a valid email');
-        valid = false;
+        showError('email', 'Please enter a valid email'); valid = false;
     }
 
     if (!phone) {
-        showError('phone', 'Phone number is required');
-        valid = false;
+        showError('phone', 'Phone number is required'); valid = false;
     } else if (!/^[\d\s\-\+\(\)]{7,20}$/.test(phone)) {
-        showError('phone', 'Please enter a valid phone number');
-        valid = false;
+        showError('phone', 'Please enter a valid phone number'); valid = false;
     }
 
-    if (!city) {
-        showError('city', 'City is required');
-        valid = false;
-    }
-
+    if (!city) { showError('city', 'City is required'); valid = false; }
     return valid;
 }
 
 function showError(fieldId, message) {
-    const input = document.getElementById(fieldId);
-    const errorEl = document.getElementById(`error-${fieldId}`);
-    input.classList.add('invalid');
-    errorEl.textContent = message;
+    document.getElementById(fieldId).classList.add('invalid');
+    document.getElementById(`error-${fieldId}`).textContent = message;
 }
 
 function clearErrors() {
@@ -155,7 +161,6 @@ function clearErrors() {
 // ==========================================
 // Modal
 // ==========================================
-
 function showModal() {
     document.getElementById('successModal').classList.add('show');
 }
@@ -164,21 +169,16 @@ function closeModal() {
     document.getElementById('successModal').classList.remove('show');
 }
 
-// Close modal on backdrop click
-document.getElementById('successModal').addEventListener('click', function(e) {
+document.getElementById('successModal').addEventListener('click', function (e) {
     if (e.target === this) closeModal();
 });
 
 // ==========================================
 // Data Storage
 // ==========================================
-
 function getRegistrants() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch {
-        return [];
-    }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
 }
 
 function saveRegistrants(data) {
@@ -188,11 +188,9 @@ function saveRegistrants(data) {
 // ==========================================
 // Admin Login
 // ==========================================
-
 document.getElementById('adminLoginForm').addEventListener('submit', e => {
     e.preventDefault();
     const pwd = document.getElementById('adminPassword').value;
-
     if (pwd === ADMIN_PASSWORD) {
         document.getElementById('adminLogin').style.display = 'none';
         document.getElementById('adminDashboard').style.display = 'block';
@@ -212,7 +210,6 @@ function adminLogout() {
 // ==========================================
 // Dashboard
 // ==========================================
-
 function renderDashboard() {
     const data = getRegistrants();
     const tbody = document.getElementById('registrantsBody');
@@ -236,25 +233,16 @@ function renderDashboard() {
     document.getElementById('registrantsTable').querySelector('thead').style.display = '';
 
     const paymentLabels = {
-        'credit-card': 'Credit Card',
-        'paypal': 'PayPal',
-        'bank-transfer': 'Bank Transfer',
-        'cash': 'Cash'
+        'credit-card': 'Credit Card', 'paypal': 'PayPal',
+        'bank-transfer': 'Bank Transfer', 'cash': 'Cash'
     };
 
     tbody.innerHTML = data.map((r, i) => {
-        const date = new Date(r.date).toLocaleDateString('en-GB', {
-            day: '2-digit', month: 'short', year: 'numeric'
-        });
+        const date = new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
         return `<tr data-id="${r.id}">
-            <td>${i + 1}</td>
-            <td>${esc(r.firstName)}</td>
-            <td>${esc(r.lastName)}</td>
-            <td>${esc(r.email)}</td>
-            <td>${esc(r.phone)}</td>
-            <td>${esc(r.city)}</td>
-            <td>${paymentLabels[r.payment] || r.payment}</td>
-            <td>${date}</td>
+            <td>${i + 1}</td><td>${esc(r.firstName)}</td><td>${esc(r.lastName)}</td>
+            <td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td>${esc(r.city)}</td>
+            <td>${paymentLabels[r.payment] || r.payment}</td><td>${date}</td>
             <td><button class="btn-delete" onclick="deleteRegistrant('${r.id}')">✕</button></td>
         </tr>`;
     }).join('');
@@ -267,9 +255,8 @@ function esc(str) {
 }
 
 // ==========================================
-// Search
+// Search / Delete / Clear
 // ==========================================
-
 function filterTable() {
     const q = document.getElementById('searchInput').value.toLowerCase();
     document.querySelectorAll('#registrantsBody tr').forEach(row => {
@@ -277,15 +264,9 @@ function filterTable() {
     });
 }
 
-// ==========================================
-// Delete
-// ==========================================
-
 function deleteRegistrant(id) {
     if (!confirm('Remove this registrant?')) return;
-    let data = getRegistrants();
-    data = data.filter(r => r.id !== id);
-    saveRegistrants(data);
+    saveRegistrants(getRegistrants().filter(r => r.id !== id));
     renderDashboard();
 }
 
@@ -298,34 +279,20 @@ function clearAllData() {
 // ==========================================
 // CSV Export
 // ==========================================
-
 function exportCSV() {
     const data = getRegistrants();
-    if (data.length === 0) {
-        alert('No registrations to export.');
-        return;
-    }
+    if (data.length === 0) { alert('No registrations to export.'); return; }
 
     const headers = ['#', 'First Name', 'Last Name', 'Email', 'Phone', 'City', 'Payment Method', 'Registration Date'];
     const paymentLabels = {
-        'credit-card': 'Credit Card',
-        'paypal': 'PayPal',
-        'bank-transfer': 'Bank Transfer',
-        'cash': 'Cash'
+        'credit-card': 'Credit Card', 'paypal': 'PayPal',
+        'bank-transfer': 'Bank Transfer', 'cash': 'Cash'
     };
 
     const rows = data.map((r, i) => {
         const date = new Date(r.date).toLocaleDateString('en-GB');
-        return [
-            i + 1,
-            csvEsc(r.firstName),
-            csvEsc(r.lastName),
-            csvEsc(r.email),
-            csvEsc(r.phone),
-            csvEsc(r.city),
-            paymentLabels[r.payment] || r.payment,
-            date
-        ].join(',');
+        return [i + 1, csvEsc(r.firstName), csvEsc(r.lastName), csvEsc(r.email),
+            csvEsc(r.phone), csvEsc(r.city), paymentLabels[r.payment] || r.payment, date].join(',');
     });
 
     const csv = [headers.join(','), ...rows].join('\n');
@@ -333,15 +300,35 @@ function exportCSV() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `jumprope_registrants_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `jumptlv_registrants_${new Date().toISOString().split('T')[0]}.csv`;
     a.click();
     URL.revokeObjectURL(url);
 }
 
 function csvEsc(val) {
     if (typeof val !== 'string') return val;
-    if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+    if (val.includes(',') || val.includes('"') || val.includes('\n'))
         return '"' + val.replace(/"/g, '""') + '"';
-    }
     return val;
 }
+
+// ==========================================
+// Scroll reveal animation
+// ==========================================
+(function initScrollReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .video-card, .about-highlight-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+})();

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JumpRope Pro — Course Registration</title>
+    <title>JumpTLV — Jump Rope Course by Uri Pozniansky</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <meta name="description" content="Join Uri Pozniansky's professional jump rope course. All levels welcome. Train with Tel Aviv's top jump rope coach.">
 </head>
 <body>
     <!-- Animated Rope Background -->
@@ -27,11 +28,11 @@
                     <defs><linearGradient id="ropeGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#FF6B35"/><stop offset="1" stop-color="#F7C948"/></linearGradient></defs>
                 </svg>
             </div>
-            <span class="nav-title">JumpRope<span class="nav-pro">Pro</span></span>
+            <span class="nav-title">Jump<span class="nav-pro">TLV</span></span>
         </div>
         <div class="nav-links">
             <a href="#" class="nav-link active" data-page="register">
-                <span class="nav-link-icon">📋</span> Register
+                <span class="nav-link-icon">🏠</span> Home
             </a>
             <a href="#" class="nav-link" data-page="admin">
                 <span class="nav-link-icon">🔐</span> Admin
@@ -39,16 +40,16 @@
         </div>
     </nav>
 
-    <!-- ==================== REGISTRATION PAGE ==================== -->
+    <!-- ==================== REGISTRATION / HOME PAGE ==================== -->
     <section id="page-register" class="page active">
 
         <!-- Hero -->
         <div class="hero">
             <div class="hero-particles" id="particles"></div>
             <div class="hero-content">
-                <div class="hero-badge">🏆 Professional Training</div>
-                <h1>Jump Rope<br><span class="highlight">Mastery</span> Course</h1>
-                <p class="hero-subtitle">Transform your fitness with professional jump rope training. Build speed, coordination, and endurance — all levels welcome.</p>
+                <div class="hero-badge">🏆 Professional Jump Rope Training — Tel Aviv</div>
+                <h1>Master the <span class="highlight">Jump Rope</span><br>with Uri Pozniansky</h1>
+                <p class="hero-subtitle">The guy jumping around Tel Aviv's beaches — spreading joy one jump at a time. Join the Gordon Crew and transform your fitness.</p>
                 <div class="hero-stats">
                     <div class="hero-stat">
                         <span class="hero-stat-num">500+</span>
@@ -61,24 +62,243 @@
                     </div>
                     <div class="hero-stat-divider"></div>
                     <div class="hero-stat">
-                        <span class="hero-stat-num">Pro</span>
-                        <span class="hero-stat-label">Coaching</span>
+                        <span class="hero-stat-num">13.7K</span>
+                        <span class="hero-stat-label">Followers</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num">🌏</span>
+                        <span class="hero-stat-label">World Champ</span>
                     </div>
                 </div>
-                <a href="#registration-form" class="hero-cta">Register Now ↓</a>
-            </div>
-
-            <!-- Animated rope silhouette -->
-            <div class="hero-rope-art">
-                <svg viewBox="0 0 300 200" class="rope-silhouette">
-                    <path d="M50,180 Q75,20 100,100 T150,60 T200,120 T250,40" stroke="rgba(255,107,53,0.2)" stroke-width="3" fill="none" stroke-linecap="round">
-                        <animate attributeName="d" dur="4s" repeatCount="indefinite" values="M50,180 Q75,20 100,100 T150,60 T200,120 T250,40;M50,160 Q75,40 100,80 T150,100 T200,60 T250,80;M50,180 Q75,20 100,100 T150,60 T200,120 T250,40"/>
-                    </path>
-                </svg>
+                <div class="hero-cta-group">
+                    <a href="#registration-form" class="hero-cta">Register Now ↓</a>
+                    <a href="#about-uri" class="hero-cta hero-cta-outline">Meet Uri</a>
+                </div>
             </div>
         </div>
 
-        <!-- Registration Form -->
+        <!-- ==================== ABOUT URI ==================== -->
+        <section class="section-dark" id="about-uri">
+            <div class="container container-wide">
+                <div class="section-header">
+                    <span class="section-badge">🪢 Meet Your Coach</span>
+                    <h2>Uri <span class="highlight">Pozniansky</span></h2>
+                    <p class="section-subtitle">Tel Aviv's jump rope ambassador & World Championship competitor</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-image-col">
+                        <div class="about-image-wrapper">
+                            <img src="https://yt3.googleusercontent.com/KmLOeAzEsqseHCJ4cOrWMisoWW3tZDON2Y2s5pCS0rGPuZrCgiIPsMHejsYOg5Sfj67fXbir5g=s800-c-k-c0x00ffffff-no-rj" alt="Uri Pozniansky - JumpTLV" class="about-image">
+                            <div class="about-image-badge">JumpTLV Founder</div>
+                        </div>
+                        <!-- Social Links -->
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/jumptlv/" target="_blank" class="social-link social-ig" title="Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                <span>13.7K</span>
+                            </a>
+                            <a href="https://www.tiktok.com/@jumptlv" target="_blank" class="social-link social-tt" title="TikTok">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.51a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.17V11.7a4.83 4.83 0 01-3.77-1.78V6.69h3.77z"/></svg>
+                                <span>3.3K</span>
+                            </a>
+                            <a href="https://www.youtube.com/@JumpTlv" target="_blank" class="social-link social-yt" title="YouTube">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#fff"/></svg>
+                                <span>YouTube</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="about-text-col">
+                        <div class="about-bio">
+                            <p>Uri Pozniansky is the founder of <strong>JumpTLV</strong> — Tel Aviv's premier jump rope community. Known as <em>"the guy jumping around Tel Aviv's beaches,"</em> Uri has built a movement around the joy of jump rope fitness on the iconic Gordon Beach.</p>
+                            <p>As the leader of the <strong>Gordon Crew</strong>, Uri brings together people of all ages and skill levels for group sessions that combine cardio, coordination, freestyle tricks, and pure fun. His teaching style is beginner-friendly yet challenging enough for advanced athletes.</p>
+                            <p>Uri has represented Israel on the international stage, competing at the <strong>IJRU World Jump Rope Championship in Japan</strong> — showcasing freestyle skills that have earned him recognition in the global jump rope community.</p>
+                        </div>
+
+                        <div class="about-highlights">
+                            <div class="about-highlight-item">
+                                <div class="about-highlight-icon">🏖️</div>
+                                <div>
+                                    <strong>Gordon Beach, Tel Aviv</strong>
+                                    <span>Home of the Gordon Crew sessions</span>
+                                </div>
+                            </div>
+                            <div class="about-highlight-item">
+                                <div class="about-highlight-icon">🌏</div>
+                                <div>
+                                    <strong>World Championship Competitor</strong>
+                                    <span>IJRU World Championship — Japan</span>
+                                </div>
+                            </div>
+                            <div class="about-highlight-item">
+                                <div class="about-highlight-icon">🎓</div>
+                                <div>
+                                    <strong>Professional Coach</strong>
+                                    <span>Freestyle, fitness & technique training</span>
+                                </div>
+                            </div>
+                            <div class="about-highlight-item">
+                                <div class="about-highlight-icon">🎵</div>
+                                <div>
+                                    <strong>Musician & Performer</strong>
+                                    <span>Singer, covers artist — energy in everything</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COURSE FEATURES ==================== -->
+        <section class="section-gradient" id="course-features">
+            <div class="container container-wide">
+                <div class="section-header">
+                    <span class="section-badge">⚡ What You'll Learn</span>
+                    <h2>Course <span class="highlight">Highlights</span></h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🪢</div>
+                        <h3>Proper Technique</h3>
+                        <p>Learn how to size your rope, hold the handles, and master the basic bounce — building a foundation for all skills.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💪</div>
+                        <h3>Fitness & Cardio</h3>
+                        <p>Burn 500+ calories per hour while improving your cardiovascular health, stamina, and overall athleticism.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤸</div>
+                        <h3>Freestyle Tricks</h3>
+                        <p>Progress from crossovers to double-unders, side swings, and advanced freestyle combinations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎶</div>
+                        <h3>Rhythm & Flow</h3>
+                        <p>Jump to music, develop your own flow state, and discover why jump rope feels more like dancing than exercise.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Group Energy</h3>
+                        <p>Join the Gordon Crew community — train alongside others who share the passion. All levels welcome.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Challenge Programs</h3>
+                        <p>5-minute daily challenges, progressive skill tracks, and guided programs to keep you improving.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIDEOS ==================== -->
+        <section class="section-dark" id="videos">
+            <div class="container container-wide">
+                <div class="section-header">
+                    <span class="section-badge">🎬 Watch & Learn</span>
+                    <h2>Uri in <span class="highlight">Action</span></h2>
+                    <p class="section-subtitle">Tutorials, challenges, and freestyle content from JumpTLV</p>
+                </div>
+
+                <!-- Featured Video -->
+                <div class="video-featured">
+                    <div class="video-embed">
+                        <iframe id="featuredVideo" src="https://www.youtube.com/embed/GuvtK3VfmP4" title="How to adjust jump rope length and jump correctly" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-featured-info">
+                        <span class="video-tag">📐 Tutorial</span>
+                        <h3 id="featuredTitle">How to Adjust Rope Length & Jump Correctly</h3>
+                        <p id="featuredDesc">The essential first lesson — learn how to size your jump rope and master proper jumping form from day one.</p>
+                    </div>
+                </div>
+
+                <!-- Video Grid -->
+                <div class="video-grid">
+                    <div class="video-card" data-video-id="GuvtK3VfmP4" data-title="How to Adjust Rope Length & Jump Correctly" data-desc="The essential first lesson — learn how to size your jump rope and master proper jumping form." data-tag="📐 Tutorial">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/GuvtK3VfmP4/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">4:13</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>How to Adjust Rope Length & Jump Correctly</h4>
+                            <span class="video-views">445 views</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card" data-video-id="XVhUvriEsb0" data-title="How to Jump Rope Correctly" data-desc="Master the fundamentals of jump rope technique — posture, wrist movement, and timing." data-tag="📐 Tutorial">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/XVhUvriEsb0/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">2:13</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>How to Jump Rope Correctly</h4>
+                            <span class="video-views">239 views</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card" data-video-id="g8asrWjel2s" data-title="5-Minute Daily Jump Rope Challenge — Day 1" data-desc="Start your jump rope journey with this beginner-friendly 5-minute daily challenge." data-tag="🔥 Challenge">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/g8asrWjel2s/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">4:06</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>5-Min Daily Challenge — Day 1</h4>
+                            <span class="video-views">140 views</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card" data-video-id="VvOk2mxAhRM" data-title="Israel Freestyle Rope Jump — URIPROJUMP" data-desc="Uri's freestyle jump rope performance showcasing skills from the Israeli scene." data-tag="🤸 Freestyle">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/VvOk2mxAhRM/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">0:45</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>Israel Freestyle Rope Jump</h4>
+                            <span class="video-views">227 views</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card" data-video-id="1KpqrIHJhjY" data-title="When Did You Last See Vibes Like This?!" data-desc="Epic jump rope vibes — dance, flow, and pure energy on the beach." data-tag="💃 Vibes">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/1KpqrIHJhjY/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">Short</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>Vibes Like This?! 🔥</h4>
+                            <span class="video-views">2.5K views</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card" data-video-id="I-IXAxv90BI" data-title="How to Do a Backflip in a Month" data-desc="All the stages to learning a backflip — from zero to landing it in one month." data-tag="🤸 Skills">
+                        <div class="video-thumb" style="background-image: url('https://i.ytimg.com/vi/I-IXAxv90BI/hqdefault.jpg')">
+                            <div class="video-play">▶</div>
+                            <span class="video-duration">Short</span>
+                        </div>
+                        <div class="video-info">
+                            <h4>Backflip in a Month? 🤯</h4>
+                            <span class="video-views">4.6K views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIAL / CTA BANNER ==================== -->
+        <section class="cta-banner">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to <span class="highlight">Jump In</span>?</h2>
+                    <p>Whether you've never touched a rope or you're already doing double-unders — there's a place for you in the crew.</p>
+                    <a href="#registration-form" class="hero-cta">Register Below ↓</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REGISTRATION FORM ==================== -->
         <div class="container" id="registration-form">
             <div class="form-card">
                 <div class="form-header">
@@ -190,7 +410,7 @@
                     </svg>
                 </div>
                 <h2>You're In! 🎉</h2>
-                <p>Registration complete. We'll contact you with course details, schedule, and next steps.</p>
+                <p>Registration complete. Uri and the JumpTLV team will contact you with course details, schedule, and next steps.</p>
                 <button class="btn-close-modal" onclick="closeModal()">Got it!</button>
             </div>
         </div>
@@ -198,8 +418,6 @@
 
     <!-- ==================== ADMIN PAGE ==================== -->
     <section id="page-admin" class="page">
-
-        <!-- Admin Login -->
         <div id="adminLogin" class="container">
             <div class="form-card admin-login-card">
                 <div class="form-header">
@@ -231,7 +449,6 @@
             </div>
         </div>
 
-        <!-- Admin Dashboard -->
         <div id="adminDashboard" class="container admin-container" style="display:none;">
             <div class="dashboard-header">
                 <div>
@@ -247,57 +464,27 @@
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h10M6 4V3h4v1M5 4v9h6V4"/></svg>
                         Clear All
                     </button>
-                    <button class="btn-action btn-logout" onclick="adminLogout()">
-                        Logout
-                    </button>
+                    <button class="btn-action btn-logout" onclick="adminLogout()">Logout</button>
                 </div>
             </div>
 
-            <!-- Stats -->
             <div class="stats-row">
-                <div class="stat-card stat-total">
-                    <span class="stat-number" id="statTotal">0</span>
-                    <span class="stat-label">Total</span>
-                </div>
-                <div class="stat-card stat-credit">
-                    <span class="stat-number" id="statCredit">0</span>
-                    <span class="stat-label">Credit Card</span>
-                </div>
-                <div class="stat-card stat-paypal">
-                    <span class="stat-number" id="statPaypal">0</span>
-                    <span class="stat-label">PayPal</span>
-                </div>
-                <div class="stat-card stat-bank">
-                    <span class="stat-number" id="statBank">0</span>
-                    <span class="stat-label">Bank Transfer</span>
-                </div>
-                <div class="stat-card stat-cash">
-                    <span class="stat-number" id="statCash">0</span>
-                    <span class="stat-label">Cash</span>
-                </div>
+                <div class="stat-card stat-total"><span class="stat-number" id="statTotal">0</span><span class="stat-label">Total</span></div>
+                <div class="stat-card stat-credit"><span class="stat-number" id="statCredit">0</span><span class="stat-label">Credit Card</span></div>
+                <div class="stat-card stat-paypal"><span class="stat-number" id="statPaypal">0</span><span class="stat-label">PayPal</span></div>
+                <div class="stat-card stat-bank"><span class="stat-number" id="statBank">0</span><span class="stat-label">Bank Transfer</span></div>
+                <div class="stat-card stat-cash"><span class="stat-number" id="statCash">0</span><span class="stat-label">Cash</span></div>
             </div>
 
-            <!-- Search -->
             <div class="search-bar">
                 <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#64748B" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13l3 3"/></svg>
                 <input type="text" id="searchInput" placeholder="Search by name, email, city..." oninput="filterTable()">
             </div>
 
-            <!-- Table -->
             <div class="table-wrapper">
                 <table id="registrantsTable">
                     <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>First Name</th>
-                            <th>Last Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>City</th>
-                            <th>Payment</th>
-                            <th>Date</th>
-                            <th></th>
-                        </tr>
+                        <tr><th>#</th><th>First Name</th><th>Last Name</th><th>Email</th><th>Phone</th><th>City</th><th>Payment</th><th>Date</th><th></th></tr>
                     </thead>
                     <tbody id="registrantsBody"></tbody>
                 </table>
@@ -310,7 +497,18 @@
     </section>
 
     <footer>
-        <p>© 2026 JumpRope Pro — All Rights Reserved</p>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="nav-title">Jump<span class="nav-pro">TLV</span></span>
+                <p>Founded by Uri Pozniansky</p>
+            </div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/jumptlv/" target="_blank">Instagram</a>
+                <a href="https://www.tiktok.com/@jumptlv" target="_blank">TikTok</a>
+                <a href="https://www.youtube.com/@JumpTlv" target="_blank">YouTube</a>
+            </div>
+            <p class="footer-copy">© 2026 JumpTLV — All Rights Reserved</p>
+        </div>
     </footer>
 
     <script src="app.js"></script>
