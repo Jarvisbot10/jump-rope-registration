@@ -319,16 +319,15 @@ function csvEsc(val) {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
 
-    document.querySelectorAll('.feature-card, .video-card, .about-highlight-item').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    document.querySelectorAll('.feature-card, .video-card, .about-highlight-item').forEach((el, i) => {
+        el.classList.add('reveal-item');
+        el.style.transitionDelay = `${i * 0.06}s`;
         observer.observe(el);
     });
 })();
