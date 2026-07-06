@@ -1,12 +1,45 @@
 /* ==========================================
    JumpRope Pro — App Logic
    ==========================================
-   Uses localStorage for persistence.
+   localStorage persistence.
    Admin password: "jumprope2026"
    ========================================== */
 
 const ADMIN_PASSWORD = 'jumprope2026';
 const STORAGE_KEY = 'jumpropePro_registrants';
+
+// ==========================================
+// Floating Particles (Hero)
+// ==========================================
+
+(function initParticles() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    const symbols = ['🪢', '⚡', '🏃', '💪', '🔥', '⭐'];
+    for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.textContent = symbols[i % symbols.length];
+        el.style.cssText = `
+            position:absolute;
+            font-size:${12 + Math.random() * 14}px;
+            opacity:${0.08 + Math.random() * 0.12};
+            left:${Math.random() * 100}%;
+            top:${Math.random() * 100}%;
+            animation: float ${4 + Math.random() * 6}s ease-in-out infinite ${Math.random() * 4}s;
+            pointer-events:none;
+        `;
+        container.appendChild(el);
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    `;
+    document.head.appendChild(style);
+})();
 
 // ==========================================
 // Navigation
@@ -87,7 +120,7 @@ function validateForm() {
         showError('email', 'Email is required');
         valid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('email', 'Please enter a valid email address');
+        showError('email', 'Please enter a valid email');
         valid = false;
     }
 
@@ -131,8 +164,13 @@ function closeModal() {
     document.getElementById('successModal').classList.remove('show');
 }
 
+// Close modal on backdrop click
+document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
 // ==========================================
-// Data Storage (localStorage)
+// Data Storage
 // ==========================================
 
 function getRegistrants() {
@@ -172,7 +210,7 @@ function adminLogout() {
 }
 
 // ==========================================
-// Admin Dashboard
+// Dashboard
 // ==========================================
 
 function renderDashboard() {
@@ -180,7 +218,6 @@ function renderDashboard() {
     const tbody = document.getElementById('registrantsBody');
     const emptyState = document.getElementById('emptyState');
 
-    // Stats
     document.getElementById('totalCount').textContent = data.length;
     document.getElementById('statTotal').textContent = data.length;
     document.getElementById('statCredit').textContent = data.filter(r => r.payment === 'credit-card').length;
@@ -198,23 +235,24 @@ function renderDashboard() {
     emptyState.style.display = 'none';
     document.getElementById('registrantsTable').querySelector('thead').style.display = '';
 
+    const paymentLabels = {
+        'credit-card': 'Credit Card',
+        'paypal': 'PayPal',
+        'bank-transfer': 'Bank Transfer',
+        'cash': 'Cash'
+    };
+
     tbody.innerHTML = data.map((r, i) => {
         const date = new Date(r.date).toLocaleDateString('en-GB', {
             day: '2-digit', month: 'short', year: 'numeric'
         });
-        const paymentLabels = {
-            'credit-card': '💳 Credit',
-            'paypal': '🅿️ PayPal',
-            'bank-transfer': '🏦 Bank',
-            'cash': '💵 Cash'
-        };
         return `<tr data-id="${r.id}">
             <td>${i + 1}</td>
-            <td>${escapeHtml(r.firstName)}</td>
-            <td>${escapeHtml(r.lastName)}</td>
-            <td>${escapeHtml(r.email)}</td>
-            <td>${escapeHtml(r.phone)}</td>
-            <td>${escapeHtml(r.city)}</td>
+            <td>${esc(r.firstName)}</td>
+            <td>${esc(r.lastName)}</td>
+            <td>${esc(r.email)}</td>
+            <td>${esc(r.phone)}</td>
+            <td>${esc(r.city)}</td>
             <td>${paymentLabels[r.payment] || r.payment}</td>
             <td>${date}</td>
             <td><button class="btn-delete" onclick="deleteRegistrant('${r.id}')">✕</button></td>
@@ -222,28 +260,25 @@ function renderDashboard() {
     }).join('');
 }
 
-function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
 }
 
 // ==========================================
-// Search / Filter
+// Search
 // ==========================================
 
 function filterTable() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    const rows = document.querySelectorAll('#registrantsBody tr');
-
-    rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(query) ? '' : 'none';
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#registrantsBody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
     });
 }
 
 // ==========================================
-// Delete Registrant
+// Delete
 // ==========================================
 
 function deleteRegistrant(id) {
@@ -254,18 +289,14 @@ function deleteRegistrant(id) {
     renderDashboard();
 }
 
-// ==========================================
-// Clear All Data
-// ==========================================
-
 function clearAllData() {
-    if (!confirm('Are you sure you want to delete ALL registrations? This cannot be undone.')) return;
+    if (!confirm('Delete ALL registrations? This cannot be undone.')) return;
     saveRegistrants([]);
     renderDashboard();
 }
 
 // ==========================================
-// Export CSV
+// CSV Export
 // ==========================================
 
 function exportCSV() {
@@ -287,11 +318,11 @@ function exportCSV() {
         const date = new Date(r.date).toLocaleDateString('en-GB');
         return [
             i + 1,
-            csvEscape(r.firstName),
-            csvEscape(r.lastName),
-            csvEscape(r.email),
-            csvEscape(r.phone),
-            csvEscape(r.city),
+            csvEsc(r.firstName),
+            csvEsc(r.lastName),
+            csvEsc(r.email),
+            csvEsc(r.phone),
+            csvEsc(r.city),
             paymentLabels[r.payment] || r.payment,
             date
         ].join(',');
@@ -307,10 +338,10 @@ function exportCSV() {
     URL.revokeObjectURL(url);
 }
 
-function csvEscape(value) {
-    if (typeof value !== 'string') return value;
-    if (value.includes(',') || value.includes('"') || value.includes('\n')) {
-        return '"' + value.replace(/"/g, '""') + '"';
+function csvEsc(val) {
+    if (typeof val !== 'string') return val;
+    if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+        return '"' + val.replace(/"/g, '""') + '"';
     }
-    return value;
+    return val;
 }
